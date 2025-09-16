@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>sneakers</title>
+
+  <!-- ฟอนต์และไอคอน -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- สไตล์หลัก -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- แถบนำทาง -->
+  <nav>
+    <div class="nav-container">
+      <a class="brand" href="#">shop
+        <span>sneakers</span>
+      </a>
+      <div class="nav-right">
+        <span class="profile">basket</span>
+        <button class="cart-btn" id="openCart">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- เลย์เอาต์หลัก -->
+  <main class="container">
+    <!-- ซ้าย: Sidebar -->
+    <aside class="sidebar">
+      <input id="search" class="input" placeholder="Search something..." />
+      <div class="menu">
+        <button class="menu-btn active" data-cat="all">All product</button>
+        <button class="menu-btn" data-cat="running shoes">running shoes</button>
+        <button class="menu-btn" data-cat="sneakers">sneakers</button>
+      </div>
+    </aside>
+
+    <!-- ขวา: สินค้า -->
+    <section class="content">
+      <div id="grid" class="grid">
+        <!-- การ์ดสินค้า -->
+        <article class="card" data-cat="running shoes" data-name="nike flyknit crimson">
+          <div class="img-wrap">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1400&auto=format&fit=crop" alt="Nike Flyknit">
+          </div>
+          <div class="body">
+            <h3 class="name">Nike Flyknit Crimson</h3>
+            <div class="price">3,990 THB</div>
+            <button class="btn primary add-to-cart">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="card" data-cat="sneakers" data-name="adidas tee orange">
+          <div class="img-wrap">
+            <img src="https://www.footlocker.co.th/media/catalog/product/9/9/9991-NIKDD150310100009H-1.jpg?width=300&height=300&quality=80&fit=cover">
+          </div>
+          <div class="body">
+            <h3 class="name">Nike รุ่น Air Jordan 1 Low SE</h3>
+            <div class="price">4,900.00 THB</div>
+            <button class="btn primary add-to-cart">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="card" data-cat="sneakers" data-name="adidas tee orange">
+          <div class="img-wrap">
+            <img src="https://www.footlocker.co.th/media/catalog/product/9/9/9991-NIKFZ324200100509H-1.jpg?width=300&height=300&quality=80&fit=cover">
+          </div>
+          <div class="body">
+            <h3 class="name">Nike รุ่น Dunk Low</h3>
+            <div class="price">3,700.00 THB</div>
+            <button class="btn primary add-to-cart">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="card" data-cat="sneakers" data-name="adidas tee orange">
+          <div class="img-wrap">
+            <img src="https://www.footlocker.co.th/media/catalog/product/cache/f57d6f7ebc711fc328170f0ddc174b08/9/9/9991-NIKHF3165106IVO10H-1.jpg">
+          </div>
+          <div class="body">
+            <h3 class="name">nike รุ่น field general</h3>
+            <div class="price">2,960.00 THB</div>
+            <button class="btn primary add-to-cart">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="card" data-cat="running shoes" data-name="adidas superstar">
+          <div class="img-wrap">
+            <img src="https://www.footlocker.co.th/media/catalog/product/cache/f57d6f7ebc711fc328170f0ddc174b08/9/9/9991-NIKBV135800300510H-1.jpg" alt="Adidas Superstar">
+          </div>
+          <div class="body">
+            <h3 class="name">nike รุ่น zoom vomero 5</h3>
+            <div class="price">6,000.00 THB</div>
+            <button class="btn primary add-to-cart">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="card" data-cat="running shoes" data-name="new balance 530">
+          <div class="img-wrap">
+            <img src="https://www.footlocker.co.th/media/catalog/product/cache/f57d6f7ebc711fc328170f0ddc174b08/9/9/9991-NIKCV883840012W09H-1.jpg" alt="NB 530">
+          </div>
+          <div class="body">
+            <h3 class="name">nike รุ่น air max plus</h3>
+            <div class="price">4,410.00 THB</div>
+            <button class="btn primary add-to-cart">Add to cart</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- JS ง่าย ๆ สำหรับค้นหา/กรอง/ตะกร้า -->
+  <script>
+    const search = document.getElementById('search');
+    const grid = document.getElementById('grid');
+    const menuBtns = document.querySelectorAll('.menu-btn');
+    const cartCount = document.getElementById('cartCount');
+    let count = 0, currentCat = 'all';
+
+    // ค้นหาแบบพิมพ์สด
+    search.addEventListener('input', () => {
+      const q = search.value.toLowerCase();
+      [...grid.children].forEach(card => {
+        const name = card.dataset.name;
+        const cat  = card.dataset.cat;
+        const matchText = !q || name.includes(q);
+        const matchCat  = currentCat === 'all' || currentCat === cat;
+        card.style.display = (matchText && matchCat) ? '' : 'none';
+      });
+    });
+
+    // สลับหมวด
+    menuBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        menuBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentCat = btn.dataset.cat;
+        search.dispatchEvent(new Event('input')); // รีกรอง
+      });
+    });
+
+    // เพิ่มตะกร้า (เดโม)
+    grid.addEventListener('click', e => {
+      const btn = e.target.closest('.add-to-cart');
+      if (!btn) return;
+      count += 1;
+      cartCount.textContent = count;
+      btn.textContent = 'Added ✓';
+      setTimeout(() => (btn.textContent = 'Add to cart'), 900);
+    });
+  </script>
+</body>
+</html>
+
